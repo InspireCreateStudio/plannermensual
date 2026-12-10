@@ -8,16 +8,18 @@
   const ESTA = (yo && yo.dataset.app) || '';
   const ANCLA = (yo && yo.dataset.ancla) || '';
   const BASE = 'https://inspirecreatestudio.github.io/';
+  // Las apps buenas (y los datos de Marta) están en la web conjunta; github.io se quedó en la versión del 12 nov
+  const NUEVA = 'https://appstoinspireandcreate.pages.dev/';
   const PLANNERS = {
-    miplanner: { n: 'Mi Planner', url: 'https://miplanner-inspirecreate.pages.dev/' },
+    miplanner: { n: 'Mi Planner', url: NUEVA + 'planner/' },
     personal: { n: 'Planner', url: BASE + 'plannermensual/' },
   };
   const APPS = [
     { k: 'planner', i: '📅', n: 'Planner' },
-    { k: 'kit', i: '📚', n: 'Kit Escritoras', url: BASE + 'kitescritoras/' },
-    { k: 'novelia', i: '✍️', n: 'Novelia', url: BASE + 'novelia-studio/' },
-    { k: 'centro', i: '📊', n: 'Centro de Control', url: BASE + 'centrodecontrol/' },
-    { k: 'lecturas', i: '📖', n: 'Mis Lecturas', url: 'https://appstoinspireandcreate.pages.dev/lecturas/' },
+    { k: 'kit', i: '📚', n: 'Kit Escritoras', url: NUEVA + 'kit/' },
+    { k: 'novelia', i: '✍️', n: 'Novelia', url: NUEVA + 'novelia/' },
+    { k: 'centro', i: '📊', n: 'Centro de Control', url: NUEVA + 'centro/' },
+    { k: 'lecturas', i: '📖', n: 'Mis Lecturas', url: NUEVA + 'lecturas/' },
   ];
   const CLAVE = 'ics-apps';
   function leer() {
