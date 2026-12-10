@@ -84,7 +84,7 @@ const sumaG = (gs) => gs.reduce((s, g) => s + (+g.importe || 0), 0);
 const sumaCat = (gs, cat) => cat ? gs.reduce((s, g) => s + deCat(g, cat), 0) : sumaG(gs);
 const sumaPorCat = (gs) => { const o = {}; gs.forEach(g => trozos(g).forEach(t => { const k = t.cat || 'Otros'; o[k] = (o[k] || 0) + (+t.importe || 0); })); return o; };
 const sumaMes = (m, k) => { const d = new Date(+m.slice(0, 4), +m.slice(5) - 1 + k, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
-const eurG = (v) => `<span class="cg-menos">−${eurC(Math.abs(+v || 0))}</span>`; // gasto: rojo y con −
+const eurG = (v) => Math.abs(+v || 0) < 0.005 ? `<span>${eurC(0)}</span>` : `<span class="cg-menos">−${eurC(Math.abs(+v || 0))}</span>`; // gasto: rojo y con −
 const eurI = (v) => `<span class="cg-mas">+${eurC(Math.abs(+v || 0))}</span>`; // ingreso: verde y con +
 const eurS = (v) => (+v || 0) < 0 ? eurG(v) : eurI(v);
 const n0C = (x) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(x);
